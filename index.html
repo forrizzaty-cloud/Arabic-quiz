@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار التصغير التفاعلي</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- زر تبديل الوضع الداكن/المضيء -->
+    <button id="theme-toggle" class="theme-btn" aria-label="تبديل الوضع الداكن/المضيء" tabindex="0">🌓</button>
+
+    <div class="container">
+        
+        <!-- ================= الشاشة الرئيسية ================= -->
+        <section id="start-screen" class="card active">
+            <h1 class="quiz-title">اختبار التصغير</h1>
+            <p class="quiz-desc">مرحباً بك في اختبار قواعد التصغير في اللغة العربية! اختبر معلوماتك واكتسب مهارات جديدة في صياغة الاسم المصغر بطريقة تفاعلية وممتعة.</p>
+            
+            <!-- لوحة الإحصائيات (تخزين محلي) -->
+            <div class="stats-board">
+                <h3>🏆 إحصائياتك السابقة:</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">أعلى نتيجة: <span id="high-score">0</span></div>
+                    <div class="stat-item">عدد المحاولات: <span id="attempts-count">0</span></div>
+                    <div class="stat-item">أفضل نسبة: <span id="best-percentage">0%</span></div>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn primary-btn" tabindex="0">ابدأ الاختبار الآن</button>
+        </section>
+
+        <!-- ================= شاشة الأسئلة ================= -->
+        <section id="question-screen" class="card">
+            <div class="quiz-header">
+                <div class="header-top">
+                    <div class="lives-container" aria-label="القلوب المتبقية">
+                        <span id="hearts">❤️❤️❤️</span>
+                    </div>
+                    <div class="score-display">النصيب: <span id="current-score">0</span></div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar-wrapper">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                    <div class="question-number">السؤال <span id="q-current">1</span> من <span id="q-total">10</span></div>
+                </div>
+
+                <!-- مؤقت السؤال -->
+                <div class="timer-container" aria-label="الوقت المتبقي">
+                    <div id="timer-ring" class="timer-text">20</div>
+                </div>
+            </div>
+
+            <!-- منطقة السؤال والإجابات -->
+            <div class="quiz-body">
+                <h2 id="question-text" class="question-text">جاري تحميل السؤال...</h2>
+                
+                <!-- إشعار الستريك (المتتالي) -->
+                <div id="streak-banner" class="streak-banner hidden">🔥 ممتاز! +5 نقاط إضافية للإجابة المتتالية</div>
+
+                <div id="answers-grid" class="answers-grid">
+                    <!-- سيتم توليد الأزرار برمجياً -->
+                </div>
+            </div>
+
+            <!-- صندوق التفسير والشرح -->
+            <div id="explanation-box" class="explanation-box hidden">
+                <h3>💡 الشرح والتوضيح:</h3>
+                <p id="explanation-text"></p>
+            </div>
+        </section>
+
+        <!-- ================= شاشة النتيجة النهائية ================= -->
+        <section id="result-screen" class="card">
+            <h2 class="section-title">النتيجة النهائية</h2>
+            
+            <div class="result-summary">
+                <!-- الأنميشن الدائري للنتيجة -->
+                <div class="circular-progress">
+                    <svg class="progress-svg" viewBox="0 0 100 100">
+                        <circle class="bg-circle" cx="50" cy="50" r="45"></circle>
+                        <circle id="fg-circle" class="fg-circle" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <div id="percentage-text" class="percentage-text">0%</div>
+                </div>
+
+                <h3 id="performance-msg" class="performance-msg">عمل رائع!</h3>
+                
+                <div class="detailed-results">
+                    <p>المجموع النهائي: <span id="final-score" class="highlight">0</span> نقطة</p>
+                    <p>الإجابات الصحيحة: <span id="correct-count" class="green-text">0</span></p>
+                    <p>الإجابات الخاطئة: <span id="wrong-count" class="red-text">0</span></p>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button id="restart-btn" class="btn primary-btn" tabindex="0">العب مجدداً</button>
+                <button id="review-btn" class="btn secondary-btn" tabindex="0">مراجعة الإجابات</button>
+            </div>
+        </section>
+
+        <!-- ================= شاشة مراجعة الإجابات ================= -->
+        <section id="review-screen" class="card">
+            <h2 class="section-title">مراجعة الأسئلة والإجابات</h2>
+            <div id="review-list" class="review-list">
+                <!-- سيتم ملء هذه القائمة عبر الجافاسكريبت -->
+            </div>
+            <button id="review-back-btn" class="btn primary-btn" style="margin-top: 20px;" tabindex="0">العودة للرئيسية</button>
+        </section>
+
+    </div>
+
+    <!-- حاوية تأثير الكونفيتي الخاص بالنجاح -->
+    <div id="confetti-container" class="confetti-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
